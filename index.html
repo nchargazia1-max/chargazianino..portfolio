@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b12" />
+  <title>Nino Chargazia — A World of Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loading-mark">NC<span>✳</span></div>
+    <div class="loading-line"><i></i></div>
+    <p>BUILDING A LITTLE WORLD...</p>
+  </div>
+
+  <div id="app" class="app">
+    <canvas id="world"></canvas>
+    <header class="hud-top">
+      <a class="logo" href="#" aria-label="Nino Chargazia home">NINO CHARGAZIA<span>®</span></a>
+      <div class="hud-location"><i></i><span id="locationName">THE ATRIUM</span></div>
+      <button id="soundButton" class="sound-button">SOUND <b>OFF</b></button>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="welcome-tag">AN INTERACTIVE PORTFOLIO · 2026</div>
+      <h1>Step into<br><em>my world.</em></h1>
+      <p>A space for stories, ideas, and the things that make me curious.</p>
+      <button id="startButton" class="start-button">ENTER EXPERIENCE <span>↗</span></button>
+      <div class="welcome-foot"><span>BEST EXPERIENCED WITH HEADPHONES</span><span>DESKTOP · WASD + MOUSE</span></div>
+      <div class="welcome-orbit"></div>
+    </section>
+
+    <div class="crosshair" id="crosshair"><i></i><b></b></div>
+    <div class="center-prompt" id="centerPrompt"><span>PRESS E</span><b>TO DISCOVER</b></div>
+    <div class="zone-toast" id="zoneToast"></div>
+    <div class="mini-map-label">EXPLORE FOUR WORLDS <span>↘</span></div>
+
+    <div class="bottom-hud">
+      <div class="movement-help"><span>W A S D</span> MOVE <i></i><span>MOUSE</span> LOOK <i></i><span>E</span> EXPLORE</div>
+      <div class="discoveries"><span id="foundCount">0</span> / 8 DISCOVERED</div>
+    </div>
+
+    <div class="mobile-controls" id="mobileControls">
+      <div class="dpad">
+        <button data-move="forward">▲</button>
+        <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+      </div>
+      <button id="mobileExplore">EXPLORE</button>
+      <div class="look-note">DRAG THE RIGHT SIDE TO LOOK</div>
+    </div>
+
+    <aside class="info-panel" id="infoPanel" aria-hidden="true">
+      <button id="closePanel" class="close-panel" aria-label="Close information">×</button>
+      <div class="panel-top"><span id="panelNumber">DISCOVERY 01 / 08</span><span class="panel-dot"></span></div>
+      <div class="panel-icon" id="panelIcon">✳</div>
+      <p class="panel-kicker" id="panelKicker">A LITTLE ABOUT ME</p>
+      <h2 id="panelTitle">Hello, I'm Nino.</h2>
+      <div class="panel-body" id="panelBody"></div>
+      <div class="panel-footer"><span>TAKE YOUR TIME · LOOK AROUND</span><button id="nextDiscovery">NEXT DISCOVERY ↗</button></div>
+    </aside>
+
+    <div class="help-modal" id="helpModal">
+      <button id="closeHelp">×</button>
+      <p class="panel-kicker">HOW TO EXPLORE</p>
+      <h2>Curiosity is<br>your compass.</h2>
+      <p>Move through the world and approach glowing objects. When a discovery appears, press <b>E</b> to reveal a part of my story.</p>
+      <div class="help-keys"><span>W A S D</span> MOVE <span>MOUSE</span> LOOK <span>E</span> OPEN</div>
+      <button id="gotIt">GOT IT — LET'S GO ↗</button>
+    </div>
+    <button class="help-button" id="helpButton">? HOW TO PLAY</button>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
